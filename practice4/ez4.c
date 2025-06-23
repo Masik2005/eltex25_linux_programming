@@ -7,7 +7,7 @@ int main()
     printf("Enter a number: ");
     scanf("%d",&n);
     scanf("%d",&rev);
-    for (int i=8;i>=0;i--){
+    for (int i=31;i>=0;i--){
         if (i == 2){
             printf("%d",rev);}
         printf("%d",(n>>i)&1);

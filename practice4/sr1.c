@@ -2,7 +2,7 @@
 
 int bit_paritet(n){
     int count;
-    for (int i=8;i>=0;i--){
+    for (int i=31;i>=0;i--){
         if ((n>>i)&1 == 1)
         {
             count++;
