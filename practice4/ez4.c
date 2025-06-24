@@ -3,14 +3,20 @@
 int main()
 {
     int n;
-    int rev;
-    printf("Enter a number: ");
+    printf("Enter a number: \n");
     scanf("%d",&n);
+    
+    int rev;
+    printf("Enter a zamena 3 baita \n");
     scanf("%d",&rev);
-    for (int i=31;i>=0;i--){
-        if (i == 2){
-            printf("%d",rev);}
+    if (rev == 0){
+        n = n & ~(1<<2);
+    }
+    else if(rev == 1) n = n|(1<<2);
+    else{
+        printf("ti poputal");
+    }
+    for (int i = 31; i>=0;i--){
         printf("%d",(n>>i)&1);
     }
-    return 0;
 }
