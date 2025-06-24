@@ -3,7 +3,7 @@
 int set(int n,int bit){
     printf("Установка: \n");
     n =  n | (1 << (bit - 1));
-    for (int i=31;i>=0;i--){
+    for (int i=31;i >= 0;i--){
         printf("%d",(n>>i)&1);
     }
 }
