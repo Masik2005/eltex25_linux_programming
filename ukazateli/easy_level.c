@@ -39,29 +39,40 @@ void ex3(){
     }
 }
 
-int ex4(){
-    int found =0;
-    char str[50];
+void ex4(){
+
+    int ch;
+    while ((ch = getchar()) != '\n' && ch != EOF); //для чистки буфера
+
+    char str[100];
+    char substr[100];
+    char *ptr = NULL;
     printf("Введи строку ");
-    fgets(str,sizeof(str),stdin);
-    char ptsr[50];
-    printf("Введи подстроку \n");
-    fgets(ptsr,sizeof(ptsr),stdin);
-    for (int i =0; str[i] != "\0"; i++){
-        for( int j = 0; ptsr[j]!= "\0";j++){
-            if (str[i+j] != ptsr[j]){
-                break;
-            }
+    fgets(str, sizeof(str), stdin);
+    str[strcspn(str, "\n")] = '\0';  
+
+    printf("Введи подстроку: ");
+    fgets(substr, sizeof(substr), stdin);
+    substr[strcspn(substr, "\n")] = '\0';
+
+    for (int i = 0; str[i] != '\0'; i++){
+        int j = 0;
+        while(substr[j]!='\0' && str[i+j]==substr[j]){
+            j++;
         }
-        if (ptsr[j] =="\0"){
-            printf("%d",i);
-            found = 1;  
+
+        if (substr[j] == '\0'){
+            ptr = &str[i];
+            break;
         }
     }
-    if (!found){
-        printf("Not found");
+    if (ptr != NULL){
+        printf("Нашли \n");        
     }
-    
+    else{
+        printf("Не нашли\n");
+    }
+
 }
 
 int main(){
@@ -70,7 +81,7 @@ int main(){
     scanf("%d",&choice);
     switch(choice){
         case 1:
-            ex1;
+            ex1();
         break;
 
         case 2:
