@@ -1,0 +1,1 @@
+int gustavo(int los_polos, int hermanos);
