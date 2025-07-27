@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 
 #define abonents 100
 
@@ -76,7 +77,7 @@ void udalenie(struct abonent list[], int size){
 void search(struct abonent list[], int size){
     char name[10];
     printf("Введите имя для поиска \n");
-    scanf("%9s",&name);
+    scanf("%9s",name);
     int found = 0;
     for (int i = 0;i < size; i++){
         if (strcmp(list[i].name, name) == 0){
@@ -90,6 +91,26 @@ void search(struct abonent list[], int size){
     }
     if (!found){
         printf("Sorry не нашли \n");
+    }
+}
+int handle_choice(int choice, struct abonent list[]){
+    switch(choice){
+        case 1:
+            dobavlenie(list,abonents);
+            break;
+        case 2:
+            udalenie(list, abonents);
+            break;
+        case 3:
+            search(list, abonents);
+            break;
+        case 4:
+            print_all_abonents(list, abonents);
+            break;
+        case 5:
+            return 0;
+        default:
+            printf("Poputal bratka");
     }
 }
 
@@ -109,23 +130,6 @@ int main(void){
         printf("\nВыберите пункт \n");
         print_menu();
         scanf("%d",&choice);
-        switch(choice){
-            case 1:
-                dobavlenie(list,abonents);
-                break;
-            case 2:
-                udalenie(list, abonents);
-                break;
-            case 3:
-                search(list, abonents);
-                break;
-            case 4:
-                print_all_abonents(list, abonents);
-                break;
-            case 5:
-                return 0;
-            default:
-                printf("Poputal bratka");
-        }
+        handle_choice(choice,list);
    } while (choice != 5);
 }
